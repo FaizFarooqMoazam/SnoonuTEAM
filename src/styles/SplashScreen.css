@@ -1,0 +1,153 @@
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #FF2B2B;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeOut 0.5s ease-out 1.5s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.splash-character {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.character-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.character-head {
+  width: 120px;
+  height: 120px;
+  background: #FFB4A3;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.character-eyes {
+  display: flex;
+  gap: 25px;
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.eye {
+  width: 22px;
+  height: 28px;
+  background: #3E2723;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: relative;
+}
+
+.eye::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  top: 6px;
+  left: 4px;
+}
+
+.character-beak {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 12px solid #FF6B4A;
+}
+
+.character-s {
+  width: 80px;
+  height: 80px;
+  background: #FF2B2B;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 900;
+  color: white;
+  margin-top: -20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.character-wings {
+  position: absolute;
+  top: 40px;
+  width: 200px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.wing {
+  width: 40px;
+  height: 50px;
+  background: #FFB4A3;
+  border-radius: 50% 50% 50% 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  animation: wingFlap 0.5s ease-in-out infinite;
+}
+
+.wing.left {
+  transform: rotate(-20deg);
+  transform-origin: right center;
+}
+
+.wing.right {
+  transform: rotate(20deg) scaleX(-1);
+  transform-origin: left center;
+}
+
+@keyframes wingFlap {
+  0%, 100% {
+    transform: rotate(-20deg);
+  }
+  50% {
+    transform: rotate(-30deg);
+  }
+}
+
+.wing.right {
+  animation: wingFlapRight 0.5s ease-in-out infinite;
+}
+
+@keyframes wingFlapRight {
+  0%, 100% {
+    transform: rotate(20deg) scaleX(-1);
+  }
+  50% {
+    transform: rotate(30deg) scaleX(-1);
+  }
+}
