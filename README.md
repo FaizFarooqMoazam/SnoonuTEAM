@@ -4,13 +4,13 @@ A responsive web application designed to look and feel like a mobile app, built 
 
 ## Features
 
-- 📱 Mobile-first design with phone frame aesthetic
-- 🎨 Modern UI with smooth animations
-- 🧭 Bottom navigation bar (like native mobile apps)
-- ⚡ Fast development with Vite
-- 📘 TypeScript for type safety
-- 🎯 React Router for navigation
-- 💅 Custom CSS styling (no framework dependency)
+- Mobile-first design with phone frame aesthetic
+- Modern UI with smooth animations
+- Bottom navigation bar (like native mobile apps)
+- Fast development with Vite
+- TypeScript for type safety
+- React Router for navigation
+- Custom CSS styling (no framework dependency)
 
 ## Getting Started
 
