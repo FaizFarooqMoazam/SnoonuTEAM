@@ -1,0 +1,80 @@
+.qr-generator-container {
+  padding: 20px;
+  min-height: 100vh;
+  background: #1a1a1a;
+}
+
+.qr-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.qr-card {
+  background: #2a2a2a;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  border: 2px solid #3a3a3a;
+}
+
+.qr-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.qr-order-number {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FF2B2B;
+}
+
+.qr-customer {
+  font-size: 14px;
+  color: #8a8a8a;
+}
+
+.qr-image {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.qr-download-btn {
+  background: #FF2B2B;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.qr-download-btn:hover {
+  background: #FF4444;
+  transform: translateY(-2px);
+}
+
+.qr-download-btn:active {
+  transform: translateY(0);
+}
