@@ -45,20 +45,20 @@ function App() {
     setOrders(prev => [...prev, newOrder])
   }
 
-  if (showSplash) {
-    return <SplashScreen onFinish={() => setShowSplash(false)} />
-  }
-
   return (
     <BrowserRouter>
       <MobileContainer>
-        <Routes>
-          <Route path="/" element={<DriverHomeScreen />} />
-          <Route path="/orders" element={<OrdersScreen orders={orders} />} />
-          <Route path="/profile" element={<ProfileScreen />} />
-          <Route path="/qr-codes" element={<QRGenerator orders={orders} />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        {showSplash ? (
+          <SplashScreen onFinish={() => setShowSplash(false)} />
+        ) : (
+          <Routes>
+            <Route path="/" element={<DriverHomeScreen />} />
+            <Route path="/orders" element={<OrdersScreen orders={orders} />} />
+            <Route path="/profile" element={<ProfileScreen />} />
+            <Route path="/qr-codes" element={<QRGenerator orders={orders} />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        )}
       </MobileContainer>
     </BrowserRouter>
   )
