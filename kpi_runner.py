@@ -9,36 +9,23 @@ from kpi_total_distance import route_distance_km
 from kpi_courier_utilization import simulate_route_active_time_min
 
 
-def evaluate_assignment(
-    assignment_csv: str,
-    orders_csv: str,
-    couriers_csv: str,
+def evaluate_assignment_df(
+    assignments: pd.DataFrame,
+    orders: pd.DataFrame,
+    couriers: pd.DataFrame,
 ):
     """
     Evaluate a dispatch assignment using hackathon KPI primitives.
 
-    Parameters
-    ----------
-    assignment_csv : str
-        Path to assignment_*.csv
-    orders_csv : str
-        Path to doha_test_orders_50.csv
-    couriers_csv : str
-        Path to doha_couriers_50.csv
-
-    Returns
-    -------
-    dict with:
+    Returns a dict with:
         - avg_delivery_time_min
         - p95_delivery_time_min
         - total_distance_km
         - fleet_utilization
     """
-
-    # Load data
-    orders = pd.read_csv(orders_csv)
-    couriers = pd.read_csv(couriers_csv)
-    assignments = pd.read_csv(assignment_csv)
+    orders = orders.copy()
+    couriers = couriers.copy()
+    assignments = assignments.copy()
 
     # Ensure time parsing
     orders["created_time"] = pd.to_datetime(
@@ -129,3 +116,26 @@ def evaluate_assignment(
             / (len(couriers) * 60)
         ),
     }
+
+
+def evaluate_assignment(
+    assignment_csv: str,
+    orders_csv: str,
+    couriers_csv: str,
+):
+    """
+    Evaluate a dispatch assignment using hackathon KPI primitives.
+
+    Parameters
+    ----------
+    assignment_csv : str
+        Path to assignment_*.csv
+    orders_csv : str
+        Path to doha_test_orders_50.csv
+    couriers_csv : str
+        Path to doha_couriers_50.csv
+    """
+    orders = pd.read_csv(orders_csv)
+    couriers = pd.read_csv(couriers_csv)
+    assignments = pd.read_csv(assignment_csv)
+    return evaluate_assignment_df(assignments, orders, couriers)

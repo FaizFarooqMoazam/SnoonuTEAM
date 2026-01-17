@@ -42,6 +42,16 @@ subprocess.run(
         COURIERS,
         "--out_dir",
         OUT_DIR,
+        "--w_dist",
+        os.environ.get("W_DIST", "5.0"),
+        "--w_time",
+        os.environ.get("W_TIME", "0.2"),
+        "--w_deadhead",
+        os.environ.get("W_DEADHEAD", "3.0"),
+        "--w_risk",
+        os.environ.get("W_RISK", "0.5"),
+        "--w_demand",
+        os.environ.get("W_DEMAND", "0.0"),
     ],
     check=True,
     env=os.environ.copy(),
@@ -108,10 +118,25 @@ metrics = [
 ]
 for col in metrics:
     fig, ax = plt.subplots(figsize=(7, 4))
-    ax.bar(df["model"], df[col])
+    bars = ax.bar(df["model"], df[col])
     ax.set_title(col.replace("_", " ").title())
     ax.set_ylabel(col.replace("_", " "))
     ax.grid(axis="y", alpha=0.25)
+    y_min, y_max = df[col].min(), df[col].max()
+    if y_max > y_min:
+        pad = (y_max - y_min) * 0.15
+        ax.set_ylim(max(0.0, y_min - pad), y_max + pad)
+    for b in bars:
+        val = b.get_height()
+        fmt = "{:.3f}" if val < 1 else "{:.2f}"
+        ax.text(
+            b.get_x() + b.get_width() / 2,
+            val,
+            fmt.format(val),
+            ha="center",
+            va="bottom",
+            fontsize=8,
+        )
     plt.xticks(rotation=20)
     fig.tight_layout()
     plt.show()
