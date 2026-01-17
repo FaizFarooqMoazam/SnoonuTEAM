@@ -265,17 +265,18 @@ def generate_candidate_batches(
     # Neighbors for pairs
     neighbor_sets: List[set] = [set() for _ in range(n)]
 
-    for i in range(n):
-        for j in range(i + 1, n):
-            if abs(float(created_min[i]) - float(created_min[j])) > TIME_WINDOW_MIN:
-                continue
-            if float(pickup_dist_km[i, j]) > PICKUP_RADIUS_KM:
-                continue
-            if float(drop_dist_km[i, j]) > DROPOFF_RADIUS_KM:
-                continue
-            batches.append((i, j))
-            neighbor_sets[i].add(j)
-            neighbor_sets[j].add(i)
+    if max_batch_size >= 2:
+        for i in range(n):
+            for j in range(i + 1, n):
+                if abs(float(created_min[i]) - float(created_min[j])) > TIME_WINDOW_MIN:
+                    continue
+                if float(pickup_dist_km[i, j]) > PICKUP_RADIUS_KM:
+                    continue
+                if float(drop_dist_km[i, j]) > DROPOFF_RADIUS_KM:
+                    continue
+                batches.append((i, j))
+                neighbor_sets[i].add(j)
+                neighbor_sets[j].add(i)
 
     if max_batch_size >= 3:
         # Triples: i<j<k where (i,j), (i,k), (j,k) are all valid pairs

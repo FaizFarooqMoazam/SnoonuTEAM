@@ -34,6 +34,9 @@ def simulate_sequence(
 ):
     n = len(orders)
     created = orders["created_time"].apply(hhmmss_to_min).to_numpy(float)
+    est_min = None
+    if "estimated_delivery_time_min" in orders.columns:
+        est_min = orders["estimated_delivery_time_min"].to_numpy(float)
     avail = hhmmss_to_min(str(courier_row["available_from"]))
     vtype = str(courier_row["vehicle_type"]).strip().lower()
     speed = SPEED_KMH.get(vtype, 25.0)
@@ -76,7 +79,10 @@ def simulate_sequence(
             if o not in picked:
                 raise ValueError("Precedence violated in sequence")
             t += DROPOFF_SERVICE_MIN
-            delivery_time_by_order[o] = t - created[o]
+            actual = t - created[o]
+            if est_min is not None:
+                actual = max(actual, float(est_min[o]))
+            delivery_time_by_order[o] = actual
         prev = pid
 
     return delivery_time_by_order, total_km
